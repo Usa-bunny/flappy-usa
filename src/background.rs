@@ -41,10 +41,10 @@ fn spawn_background(
     mut materials: ResMut<Assets<BackgroundMaterial>>,
 ) {
     commands.spawn((
-        Mesh2d(meshes.add(Rectangle::new(CANVAS_SIZE.x, CANVAS_SIZE.y))), // fix: .y
+        Mesh2d(meshes.add(Rectangle::new(CANVAS_SIZE.x, CANVAS_SIZE.y))),
         MeshMaterial2d(materials.add(BackgroundMaterial {
             color_texture: asset_server.load_with_settings(
-                "background_color_grass.png",
+                "background_color_grass1.png",
                 |s: &mut ImageLoaderSettings| {
                     s.sampler
                         .get_or_init_descriptor()

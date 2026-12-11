@@ -111,7 +111,7 @@ pub fn handle_gameover_buttons(
     mut player: Single<(&mut Transform, &mut Velocity), With<Player>>,
     mut score: ResMut<Score>,
     mut next_state: ResMut<NextState<GameState>>,
-    buttons: Res<ButtonInput<KeyCode>>
+    buttons: Res<ButtonInput<KeyCode>>,
 ) {
     for (interaction, mut bg_color, is_restart, is_home) in &mut interaction_query {
         match *interaction {
@@ -131,5 +131,8 @@ pub fn handle_gameover_buttons(
         reset_game_world(&mut commands, &pipes_query, &mut player, &mut score);
         next_state.set(GameState::Playing);
         return;
+    }
+    if buttons.any_just_pressed([KeyCode::Escape]) {
+        next_state.set(GameState::Menu);
     }
 }

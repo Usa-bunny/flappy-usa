@@ -6,5 +6,10 @@
 
 @fragment
 fn fragment(mesh: VertexOutput) -> @location(0) vec4<f32> {
-    return textureSample(base_color_texture, base_color_sampler, mesh.uv + vec2(offset, 0.));
+    let aspect_ratio = 480.0 / 270.0; 
+    
+    let uv_x = (mesh.uv.x * aspect_ratio) + offset;
+    let uv_y = mesh.uv.y;
+    
+    return textureSample(base_color_texture, base_color_sampler, vec2(uv_x, uv_y));
 }

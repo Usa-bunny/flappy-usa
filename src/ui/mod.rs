@@ -1,10 +1,12 @@
 use crate::GameState;
 use bevy::prelude::*;
 
+mod difficulty;
 mod gameover;
 mod home;
 mod score;
 
+pub use difficulty::DifficultyUI;
 pub use gameover::GameOverUI;
 pub use home::HomeUI;
 
@@ -20,9 +22,22 @@ impl Plugin for UiPlugin {
             .add_systems(OnEnter(GameState::Menu), home::setup_home_ui)
             .add_systems(
                 Update,
-                home::handle_home_buttons.run_if(in_state(GameState::Menu)),
+                (home::handle_home_buttons, home::handle_exit_buttons)
+                    .run_if(in_state(GameState::Menu)),
             )
             .add_systems(OnExit(GameState::Menu), despawn_ui::<HomeUI>)
+            .add_systems(
+                OnEnter(GameState::DifficultySelect),
+                difficulty::setup_difficulty_ui,
+            )
+            .add_systems(
+                Update,
+                difficulty::handle_difficulty_buttons.run_if(in_state(GameState::DifficultySelect)),
+            )
+            .add_systems(
+                OnExit(GameState::DifficultySelect),
+                despawn_ui::<DifficultyUI>,
+            )
             .add_systems(OnEnter(GameState::GameOver), gameover::setup_gameover_ui)
             .add_systems(
                 Update,

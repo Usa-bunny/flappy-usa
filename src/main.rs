@@ -1,9 +1,13 @@
 use bevy::camera::ScalingMode;
 use bevy::prelude::*;
+use bevy_embedded_assets::{EmbeddedAssetPlugin, PluginMode};
 use flappy_usa::*;
 
 fn main() -> AppExit {
     App::new()
+        .add_plugins(EmbeddedAssetPlugin {
+            mode: PluginMode::ReplaceDefault,
+        })
         .add_plugins((
             DefaultPlugins,
             PlayerPlugin,
@@ -13,6 +17,7 @@ fn main() -> AppExit {
             UiPlugin,
         ))
         .init_resource::<Score>()
+        .init_resource::<GameConfig>()
         .init_state::<GameState>()
         .add_systems(Startup, setup_camera)
         .add_observer(
